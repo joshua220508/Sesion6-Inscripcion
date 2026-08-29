@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.inscripcion_curso.InscripcionController">
+    <content>
+        <VBox alignment="TOP_CENTER" prefWidth="380.0" spacing="15.0">
+            <padding>
+                <Insets bottom="30.0" left="20.0" right="20.0" top="30.0" />
+            </padding>
+
+            <VBox alignment="CENTER" spacing="5.0">
+                <Label fx:id="welcomeText" />
+                <Label text="Inscripcion a curso extracurricular" textAlignment="CENTER">
+                    <font>
+                        <Font name="System Bold" size="17.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets />
+                    </VBox.margin>
+                </Label>
+                <Label text="Completete la informacion para registrar el estuduiante " textAlignment="CENTER" />
+            </VBox>
+
+            <VBox alignment="CENTER_LEFT" spacing="5.0">
+                <Label prefHeight="17.0" prefWidth="138.0" text="Nombre del estudiante:" />
+                <TextField alignment="TOP_LEFT" maxWidth="1.7976931348623157E308" promptText="Ingrese el nombre" />
+                <HBox prefHeight="0.0" prefWidth="0.0" />
+            </VBox>
+
+            <VBox alignment="CENTER_LEFT" spacing="5.0">
+                <Label text="Curso:" />
+                <ComboBox fx:id="cmbCurso" maxWidth="1.7976931348623157E308" promptText="Seleccione un curso">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Programación de Bases de Datos" />
+                            <String fx:value="Inteligencia Artificial" />
+                            <String fx:value="Sistemas Expertos" />
+                            <String fx:value="Fundamentos de Procesamiento de Datos" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+                <HBox prefHeight="0.0" prefWidth="0.0" />
+            </VBox>
+
+            <VBox spacing="7.0">
+                <Label style="-fx-font-weight: bold;" text="Temas de interés:" />
+                <Label style="-fx-text-fill: #666666;" text="Puede seleccionar uno o varios temas." />
+                <ListView fx:id="lstTemas" prefHeight="120" maxWidth="1.7976931348623157E308">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Programacion" />
+                            <String fx:value="Base de datos" />
+                            <String fx:value="Desarrollo de interfaces" />
+                            <String fx:value="Inteligencia Artificial" />
+                        </FXCollections>
+                    </items>
+                </ListView>
+                <HBox prefHeight="0.0" prefWidth="0.0" />
+            </VBox>
+
+            <VBox alignment="CENTER_LEFT" spacing="6.0">
+                <Label text="Servicios adicionales">
+                    <font>
+                        <Font name="System Bold" size="12" />
+                    </font>
+                </Label>
+                <CheckBox mnemonicParsing="false" text="Incluir material digital" />
+                <CheckBox mnemonicParsing="false" text="Solicitar certificado " />
+                <CheckBox mnemonicParsing="false" text="Recibir notificaciones por correo" />
+            </VBox>
+
+            <VBox alignment="CENTER_LEFT" spacing="6">
+                <Label text="Modalidad">
+                    <font>
+                        <Font name="System Bold" size="12" />
+                    </font>
+                </Label>
+                <HBox spacing="15.0">
+                    <RadioButton mnemonicParsing="false" text="Presencial">
+                        <toggleGroup> <ToggleGroup fx:id="grupoModalidad" />
+                        </toggleGroup>
+                    </RadioButton>
+                    <RadioButton mnemonicParsing="false" text="Virtual" toggleGroup="$grupoModalidad" />
+                    <RadioButton mnemonicParsing="false" text="Hibrida" toggleGroup="$grupoModalidad" />
+                </HBox>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="10.0">
+                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Registrar Inscripcion" />
+                <TextArea prefHeight="100.0" maxWidth="1.7976931348623157E308" />
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>
